@@ -1,133 +1,118 @@
-import { personalInfo } from "@/data/portfolio";
+"use client";
+
+const SKILLS: Record<string, string[]> = {
+  Frontend:            ["HTML5", "CSS3", "JavaScript", "TypeScript", "React.js", "Next.js", "Tailwind CSS", "Responsive Design"],
+  "CMS & E-commerce":  ["WordPress", "Elementor Pro", "WPBakery", "Divi", "WooCommerce", "Shopify", "Wix", "GoHighLevel"],
+  "Cloud & Monitoring":["Dynatrace", "SolarWinds", "AWS EC2", "AWS S3", "AWS RDS", "Firebase", "OneAgent"],
+  "Tools":             ["Git", "GitHub", "Figma-to-Web", "Core Web Vitals", "On-Page SEO", "REST APIs"],
+};
 
 export default function AboutSection() {
   return (
-    <section id="about" className="lg:pl-16 py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+    <section id="about" className="section">
+      <div className="container">
 
-        {/* Section label */}
-        <div className="flex items-center gap-3 mb-12">
-          <div className="w-8 h-px" style={{ background: "var(--purple)" }} />
-          <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--purple)" }}>
-            About Me
-          </span>
+        {/* Top — pull quote style */}
+        <div
+          style={{
+            borderTop: "1px solid var(--line)",
+            paddingTop: 64,
+            marginBottom: 80,
+          }}
+        >
+          <div className="eyebrow" style={{ marginBottom: 32 }}>About</div>
+          <p
+            className="reveal"
+            style={{
+              fontFamily: "'DM Sans', sans-serif",
+              fontSize: "clamp(1.3rem, 3vw, 2rem)",
+              fontWeight: 500,
+              lineHeight: 1.4,
+              letterSpacing: "-0.02em",
+              color: "var(--text-1)",
+              maxWidth: 780,
+            }}
+          >
+            I build websites that{" "}
+            <em style={{ fontStyle: "normal", color: "var(--orange)" }}>actually perform.</em>{" "}
+            Not just visually — I mean fast load times, clean code, and results you can measure.
+            My background in enterprise monitoring gives me an edge most frontend developers don&apos;t have.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-          {/* Bio card */}
-          <div
-            className="bento-card p-8 lg:col-span-7"
-            style={{ background: "var(--white)" }}
-          >
-            <h2
-              className="font-black mb-6 leading-tight"
-              style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(2rem, 4vw, 3rem)", color: "var(--dark)" }}
-            >
-              Building the web,{" "}
-              <span className="text-gradient">one pixel at a time.</span>
-            </h2>
-            {personalInfo.bio.split("\n\n").map((para, i) => (
-              <p
-                key={i}
-                className="text-base leading-relaxed mb-4 last:mb-0"
-                style={{ color: "#555" }}
-              >
-                {para}
-              </p>
-            ))}
+        {/* Two-col: bio + skills */}
+        <div
+          style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80 }}
+          className="about-cols"
+        >
+          {/* Bio */}
+          <div className="reveal reveal-delay-1">
+            <p style={{ fontSize: "0.9rem", color: "var(--text-2)", lineHeight: 1.85, marginBottom: 20 }}>
+              2.5+ years of experience across WordPress, WooCommerce, React, and Next.js —
+              building everything from UK wholesale platforms to UAE logistics portals and
+              US streaming channels.
+            </p>
+            <p style={{ fontSize: "0.9rem", color: "var(--text-2)", lineHeight: 1.85, marginBottom: 20 }}>
+              My current work as a Technical Consultant at Synergy Computers — using Dynatrace
+              and SolarWinds for distributed trace analysis and alerting — means I look at
+              every site I build through a performance lens from day one.
+            </p>
+            <p style={{ fontSize: "0.9rem", color: "var(--text-2)", lineHeight: 1.85, marginBottom: 40 }}>
+              I&apos;ve worked with clients in the UK, UAE, US, and Pakistan, mostly remote,
+              always deadline-aware.
+            </p>
 
             {/* Education */}
-            <div
-              className="mt-6 p-4 rounded-2xl flex items-start gap-4"
-              style={{ background: "rgba(124,111,224,0.06)", border: "1px solid rgba(124,111,224,0.12)" }}
-            >
-              <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg"
-                style={{ background: "var(--purple)", color: "white" }}
-              >
-                🎓
+            <div style={{ borderLeft: "2px solid var(--orange)", paddingLeft: 20 }}>
+              <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--text-1)", marginBottom: 4 }}>
+                BS Computer Science · 2020–2024
               </div>
-              <div>
-                <div className="font-semibold text-sm" style={{ color: "var(--dark)" }}>
-                  BS Computer Science · 2020–2024
-                </div>
-                <div className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
-                  Federal Urdu University of Arts, Sciences &amp; Technology, Islamabad
-                </div>
+              <div style={{ fontSize: "0.75rem", color: "var(--text-3)" }}>
+                Federal Urdu University, Islamabad
               </div>
             </div>
           </div>
 
-          {/* Right column: quick facts + contact */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
-
-            {/* Quick facts */}
-            <div
-              className="bento-card p-6"
-              style={{ background: "var(--purple)", color: "white" }}
-            >
-              <div className="text-white/70 text-xs font-semibold tracking-widest uppercase mb-4">Quick Facts</div>
-              <div className="space-y-3">
-                {[
-                  { label: "Role", value: personalInfo.title },
-                  { label: "Experience", value: `${personalInfo.experience} Years` },
-                  { label: "Location", value: personalInfo.location },
-                  { label: "Availability", value: "Open to opportunities" },
-                ].map(({ label, value }) => (
-                  <div key={label} className="flex justify-between items-center border-b border-white/10 pb-2 last:border-0">
-                    <span className="text-white/60 text-sm">{label}</span>
-                    <span className="text-sm font-medium">{value}</span>
+          {/* Skills — inline text, not cards */}
+          <div className="reveal reveal-delay-2">
+            <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+              {Object.entries(SKILLS).map(([cat, items]) => (
+                <div key={cat}>
+                  <div
+                    style={{
+                      fontSize: "0.65rem",
+                      fontWeight: 600,
+                      letterSpacing: "0.12em",
+                      textTransform: "uppercase",
+                      color: "var(--text-3)",
+                      marginBottom: 10,
+                    }}
+                  >
+                    {cat}
                   </div>
-                ))}
-              </div>
+                  <p className="skill-inline">
+                    {items.map((s, i) => (
+                      <span key={s}>
+                        <span>{s}</span>
+                        {i < items.length - 1 && (
+                          <span style={{ color: "var(--text-3)", margin: "0 6px" }}>·</span>
+                        )}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              ))}
             </div>
-
-            {/* Contact card */}
-            <div
-              className="bento-card p-6"
-              style={{ background: "var(--dark)", color: "white" }}
-            >
-              <div className="text-white/50 text-xs font-semibold tracking-widest uppercase mb-4">Get In Touch</div>
-              <div className="space-y-3">
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  className="flex items-center gap-3 hover:opacity-80 transition-opacity"
-                >
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm"
-                    style={{ background: "var(--purple)" }}>
-                    ✉️
-                  </div>
-                  <span className="text-sm text-white/80 truncate">{personalInfo.email}</span>
-                </a>
-                <a
-                  href={`tel:${personalInfo.phone}`}
-                  className="flex items-center gap-3 hover:opacity-80 transition-opacity"
-                >
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm"
-                    style={{ background: "var(--teal)" }}>
-                    📱
-                  </div>
-                  <span className="text-sm text-white/80">{personalInfo.phone}</span>
-                </a>
-                <a
-                  href={personalInfo.linkedinUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-3 hover:opacity-80 transition-opacity"
-                >
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm"
-                    style={{ background: "var(--amber)" }}>
-                    💼
-                  </div>
-                  <span className="text-sm text-white/80">linkedin.com/in/{personalInfo.linkedin}</span>
-                </a>
-              </div>
-            </div>
-
           </div>
         </div>
+
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .about-cols { grid-template-columns: 1fr !important; gap: 48px !important; }
+        }
+      `}</style>
     </section>
   );
 }

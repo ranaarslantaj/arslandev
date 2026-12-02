@@ -1,50 +1,58 @@
-import { personalInfo } from "@/data/portfolio";
+"use client";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const year = 2026;
+
   return (
     <footer
-      className="lg:pl-16 py-8 px-4 sm:px-6 lg:px-8 border-t"
-      style={{ borderColor: "rgba(124,111,224,0.1)", background: "var(--bg-main)" }}
+      style={{
+        borderTop: "1px solid var(--line)",
+        padding: "32px 0",
+        background: "var(--bg)",
+      }}
     >
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div
-            className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold"
-            style={{ background: "var(--purple)" }}
+      <div
+        className="container"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 16,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <span
+            className="font-display"
+            style={{
+              fontSize: "0.95rem",
+              fontWeight: 700,
+              color: "var(--text-1)",
+            }}
           >
-            A
-          </div>
-          <span className="text-sm font-semibold" style={{ color: "var(--dark)" }}>
-            {personalInfo.name}
+            MA<span style={{ color: "var(--orange)" }}>.</span>
           </span>
-          <span className="text-xs" style={{ color: "var(--text-muted)" }}>
-            · {personalInfo.title}
+          <span style={{ fontSize: "0.78rem", color: "var(--text-3)" }}>
+            © {year} Muhammad Arslan
           </span>
         </div>
 
-        <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-          © {year} {personalInfo.name}. Built with Next.js &amp; Tailwind CSS.
-        </p>
-
-        <div className="flex items-center gap-3">
-          <a
-            href={`mailto:${personalInfo.email}`}
-            className="text-xs font-medium transition-colors hover:opacity-80"
-            style={{ color: "var(--purple)" }}
-          >
-            Email
-          </a>
-          <span style={{ color: "var(--text-muted)" }}>·</span>
-          <a
-            href={personalInfo.linkedinUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="text-xs font-medium transition-colors hover:opacity-80"
-            style={{ color: "var(--purple)" }}
-          >
-            LinkedIn
-          </a>
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          {[
+            { label: "Email",    href: "mailto:ranaarslantaj@gmail.com" },
+            { label: "LinkedIn", href: "https://linkedin.com/in/ranaarslantajj" },
+          ].map(({ label, href }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              className="nav-item"
+              style={{ fontSize: "0.78rem" }}
+            >
+              {label}
+            </a>
+          ))}
         </div>
       </div>
     </footer>

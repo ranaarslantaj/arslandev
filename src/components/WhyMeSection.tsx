@@ -1,126 +1,193 @@
-import { whyMe, process } from "@/data/portfolio";
+"use client";
+
+const WHY = [
+  {
+    num: "01",
+    title: "Performance-Driven Engineering",
+    desc: "Enterprise monitoring expertise (Dynatrace & SolarWinds) means every site I build passes Core Web Vitals and stays fast under real-world load.",
+  },
+  {
+    num: "02",
+    title: "Business-Focused Execution",
+    desc: "Every layout, CTA, and database query is designed around one goal: converting visitors into paying customers or qualified leads.",
+  },
+  {
+    num: "03",
+    title: "Seamless Global Collaboration",
+    desc: "Experienced working with international clients remotely — clear communication, structured handoffs, and reliable sprint delivery.",
+  },
+  {
+    num: "04",
+    title: "Full Lifecycle Delivery",
+    desc: "From Figma to deployment — I handle design translation, custom code, payment setup, speed tuning, and post-launch support.",
+  },
+];
+
+const PROCESS = [
+  { step: "01", title: "Discovery",     desc: "Align on your goals, audience, and project scope." },
+  { step: "02", title: "Architecture",  desc: "Design review, tech stack selection, and planning." },
+  { step: "03", title: "Development",   desc: "Clean code, integrations, and CMS or frontend setup." },
+  { step: "04", title: "QA & Optimize", desc: "Device testing, speed tuning, and SEO verification." },
+  { step: "05", title: "Launch",        desc: "Zero-downtime deploy, handover docs, and support." },
+];
 
 export default function WhyMeSection() {
   return (
     <>
-      {/* Why Work With Me */}
-      <section id="whyme" className="lg:pl-16 py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-px" style={{ background: "var(--purple)" }} />
-            <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--purple)" }}>
+      {/* Why Me */}
+      <section className="section" style={{ borderTop: "1px solid var(--line)" }}>
+        <div className="container">
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "baseline",
+              marginBottom: 56,
+              flexWrap: "wrap",
+              gap: 16,
+            }}
+          >
+            <h2
+              className="font-display"
+              style={{
+                fontSize: "clamp(1.8rem, 4vw, 3rem)",
+                fontWeight: 700,
+                color: "var(--text-1)",
+              }}
+            >
               Why Work With Me
-            </span>
+            </h2>
+            <span className="eyebrow">4 principles</span>
           </div>
 
-          <div className="flex flex-col lg:flex-row gap-10 items-start">
-            <h2
-              className="font-black leading-tight lg:w-80 shrink-0"
-              style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(2rem, 4vw, 3rem)", color: "var(--dark)" }}
-            >
-              The difference <br />
-              <span className="text-gradient">is in the detail.</span>
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
-              {whyMe.map((item, i) => {
-                const bgColors = ["var(--white)", "var(--purple)", "var(--dark)", "var(--white)"];
-                const textColors = ["var(--dark)", "white", "white", "var(--dark)"];
-                const mutedColors = ["var(--text-muted)", "rgba(255,255,255,0.65)", "rgba(255,255,255,0.65)", "var(--text-muted)"];
-                const borders = ["1px solid rgba(124,111,224,0.1)", "none", "none", "1px solid rgba(124,111,224,0.1)"];
-
-                return (
-                  <div
-                    key={i}
-                    className="bento-card p-6"
-                    style={{ background: bgColors[i], color: textColors[i], border: borders[i] }}
-                  >
-                    <div
-                      className="text-3xl mb-4 w-12 h-12 rounded-2xl flex items-center justify-center"
-                      style={{
-                        background: bgColors[i] === "var(--white)"
-                          ? "rgba(124,111,224,0.08)"
-                          : "rgba(255,255,255,0.15)",
-                      }}
-                    >
-                      {item.icon}
-                    </div>
-                    <h3 className="font-bold text-base mb-2">{item.title}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: mutedColors[i] }}>
-                      {item.desc}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(2, 1fr)",
+              borderTop: "1px solid var(--line)",
+            }}
+            className="why-editorial-grid"
+          >
+            {WHY.map((item, i) => (
+              <div
+                key={item.num}
+                className="reveal"
+                style={{
+                  padding: "36px 32px",
+                  borderBottom: "1px solid var(--line)",
+                  borderRight: i % 2 === 0 ? "1px solid var(--line)" : "none",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: "0.7rem",
+                    fontWeight: 600,
+                    color: "var(--orange)",
+                    letterSpacing: "0.08em",
+                    marginBottom: 16,
+                  }}
+                >
+                  {item.num}
+                </div>
+                <h3
+                  className="font-display"
+                  style={{
+                    fontSize: "1.1rem",
+                    fontWeight: 600,
+                    color: "var(--text-1)",
+                    marginBottom: 10,
+                    letterSpacing: "-0.02em",
+                  }}
+                >
+                  {item.title}
+                </h3>
+                <p style={{ fontSize: "0.875rem", color: "var(--text-2)", lineHeight: 1.75 }}>
+                  {item.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Process Section */}
-      <section id="process" className="lg:pl-16 py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-px" style={{ background: "var(--purple)" }} />
-            <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--purple)" }}>
-              My Process
-            </span>
-          </div>
-
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12">
+      {/* Process */}
+      <section className="section" style={{ borderTop: "1px solid var(--line)" }}>
+        <div className="container">
+          <div style={{ marginBottom: 56 }}>
+            <div className="eyebrow" style={{ marginBottom: 16 }}>Process</div>
             <h2
-              className="font-black leading-tight"
-              style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(2rem, 4vw, 3rem)", color: "var(--dark)" }}
+              className="font-display"
+              style={{
+                fontSize: "clamp(1.8rem, 4vw, 3rem)",
+                fontWeight: 700,
+                color: "var(--text-1)",
+              }}
             >
-              From idea to <span className="text-gradient">launch.</span>
+              From idea to{" "}
+              <span style={{ color: "var(--orange)" }}>launch.</span>
             </h2>
           </div>
 
-          {/* Process cards — horizontal scroll on mobile, grid on desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {process.map((step, i) => (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(5, 1fr)",
+              gap: 24,
+              borderTop: "1px solid var(--line)",
+              paddingTop: 36,
+            }}
+            className="process-editorial-grid"
+          >
+            {PROCESS.map((step, i) => (
               <div
-                key={i}
-                className="bento-card p-6 relative"
+                key={step.step}
+                className="reveal"
                 style={{
-                  background: i === 2 ? "var(--purple)" : i === 4 ? "var(--dark)" : "var(--white)",
-                  color: i === 2 || i === 4 ? "white" : "var(--dark)",
-                  border: i !== 2 && i !== 4 ? "1px solid rgba(124,111,224,0.1)" : "none",
+                  transitionDelay: `${i * 0.06}s`,
                 }}
               >
                 <div
-                  className="text-4xl font-black mb-4 leading-none"
+                  className="font-display"
                   style={{
-                    fontFamily: "'Syne', sans-serif",
-                    color: i === 2 ? "rgba(255,255,255,0.2)" : i === 4 ? "rgba(255,255,255,0.2)" : "rgba(124,111,224,0.15)",
+                    fontSize: "2rem",
+                    fontWeight: 700,
+                    color: i === 2 ? "var(--orange)" : "var(--text-3)",
+                    lineHeight: 1,
+                    marginBottom: 16,
                   }}
                 >
                   {step.step}
                 </div>
-                <h3 className="font-bold text-sm mb-2 leading-snug">{step.title}</h3>
-                <p
-                  className="text-xs leading-relaxed"
+                <h3
+                  className="font-display"
                   style={{
-                    color: i === 2 ? "rgba(255,255,255,0.65)" : i === 4 ? "rgba(255,255,255,0.6)" : "var(--text-muted)",
+                    fontSize: "0.95rem",
+                    fontWeight: 600,
+                    color: "var(--text-1)",
+                    marginBottom: 8,
+                    letterSpacing: "-0.015em",
                   }}
                 >
+                  {step.title}
+                </h3>
+                <p style={{ fontSize: "0.8rem", color: "var(--text-2)", lineHeight: 1.65 }}>
                   {step.desc}
                 </p>
-
-                {/* Arrow between cards */}
-                {i < process.length - 1 && (
-                  <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-10 text-xs"
-                    style={{ color: "var(--purple)", fontSize: "18px" }}>
-                    →
-                  </div>
-                )}
               </div>
             ))}
           </div>
-
         </div>
+
+        <style>{`
+          @media (max-width: 768px) {
+            .why-editorial-grid { grid-template-columns: 1fr !important; }
+            .why-editorial-grid > div { border-right: none !important; padding: 28px 0 !important; }
+            .process-editorial-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 32px 24px !important; }
+          }
+          @media (max-width: 480px) {
+            .process-editorial-grid { grid-template-columns: 1fr !important; }
+          }
+        `}</style>
       </section>
     </>
   );

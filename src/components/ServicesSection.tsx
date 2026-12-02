@@ -1,97 +1,154 @@
-import { services } from "@/data/portfolio";
+"use client";
+
+const SERVICES = [
+  {
+    num: "01",
+    title: "React & Next.js Development",
+    desc: "Fast, dynamic frontends using modern React patterns. Server-side rendering, clean component architecture, and smooth user experiences built to scale.",
+    deliverables: ["App Router", "TypeScript", "API Integration"],
+  },
+  {
+    num: "02",
+    title: "WordPress & WooCommerce",
+    desc: "Custom themes, Elementor builds, and fully-featured e-commerce stores with payment gateways, role-based pricing, and multilingual support.",
+    deliverables: ["Custom PHP", "Elementor Pro", "Payment Gateways"],
+  },
+  {
+    num: "03",
+    title: "Speed & Core Web Vitals",
+    desc: "In-depth performance audits using real monitoring tools. I eliminate bloat, fix LCP/CLS issues, and get your scores where they need to be.",
+    deliverables: ["Dynatrace Insights", "Caching", "Asset Optimization"],
+  },
+  {
+    num: "04",
+    title: "Figma-to-Web",
+    desc: "Pixel-perfect implementation of design files into responsive, accessible code — desktop to mobile, every breakpoint covered.",
+    deliverables: ["Responsive CSS", "Tailwind", "Cross-Browser QA"],
+  },
+  {
+    num: "05",
+    title: "Technical SEO",
+    desc: "Semantic HTML, clean site architecture, schema markup, and indexability improvements so search engines can find and rank your content.",
+    deliverables: ["Semantic Markup", "Schema", "Site Architecture"],
+  },
+  {
+    num: "06",
+    title: "Platform Integration",
+    desc: "Connect your site to CRMs, booking systems, payment processors, and marketing tools. From Shopify to GoHighLevel, I make it work together.",
+    deliverables: ["GoHighLevel", "Booking Flows", "REST APIs"],
+  },
+];
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="lg:pl-16 py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+    <section
+      id="services"
+      className="section"
+      style={{ borderTop: "1px solid var(--line)" }}
+    >
+      <div className="container">
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "300px 1fr",
+            gap: 64,
+            alignItems: "start",
+          }}
+          className="services-layout"
+        >
+          {/* Left sticky intro */}
+          <div className="reveal" style={{ position: "sticky", top: 96 }}>
+            <div className="eyebrow" style={{ marginBottom: 20 }}>Services</div>
+            <h2
+              className="font-display"
+              style={{
+                fontSize: "clamp(1.8rem, 3.5vw, 2.75rem)",
+                fontWeight: 700,
+                lineHeight: 1.1,
+                color: "var(--text-1)",
+                marginBottom: 16,
+              }}
+            >
+              What I bring to{" "}
+              <span style={{ color: "var(--orange)" }}>your project.</span>
+            </h2>
+            <p style={{ fontSize: "0.875rem", color: "var(--text-2)", lineHeight: 1.75 }}>
+              End-to-end web development focused on speed, clarity, and measurable business outcomes.
+            </p>
+          </div>
 
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-8 h-px" style={{ background: "var(--purple)" }} />
-          <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--purple)" }}>
-            Services
-          </span>
-        </div>
-
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12">
-          <h2
-            className="font-black leading-tight"
-            style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(2rem, 4vw, 3rem)", color: "var(--dark)" }}
-          >
-            What I bring to <br />
-            <span className="text-gradient">your project.</span>
-          </h2>
-          <p className="text-sm max-w-sm" style={{ color: "var(--text-muted)" }}>
-            End-to-end web development services designed to deliver measurable business results.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {services.map((service, i) => {
-            const bgColors = [
-              "var(--white)",
-              "var(--purple)",
-              "var(--white)",
-              "var(--dark)",
-              "var(--white)",
-              "var(--teal)",
-            ];
-            const textColors = [
-              "var(--dark)",
-              "white",
-              "var(--dark)",
-              "white",
-              "var(--dark)",
-              "white",
-            ];
-            const mutedColors = [
-              "var(--text-muted)",
-              "rgba(255,255,255,0.65)",
-              "var(--text-muted)",
-              "rgba(255,255,255,0.65)",
-              "var(--text-muted)",
-              "rgba(255,255,255,0.75)",
-            ];
-
-            return (
+          {/* Right hairline list */}
+          <div>
+            {SERVICES.map((s, i) => (
               <div
-                key={i}
-                className="bento-card p-7 flex flex-col gap-4"
+                key={s.num}
+                className="reveal"
                 style={{
-                  background: bgColors[i],
-                  color: textColors[i],
-                  border: bgColors[i] === "var(--white)" ? "1px solid rgba(124,111,224,0.08)" : "none",
+                  padding: "32px 0",
+                  borderTop: i === 0 ? "1px solid var(--line)" : "none",
+                  borderBottom: "1px solid var(--line)",
+                  display: "grid",
+                  gridTemplateColumns: "48px 1fr",
+                  gap: 20,
+                  alignItems: "start",
                 }}
               >
-                <div
-                  className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl"
+                <span
                   style={{
-                    background: bgColors[i] === "var(--white)"
-                      ? "rgba(124,111,224,0.08)"
-                      : "rgba(255,255,255,0.15)",
+                    fontSize: "0.72rem",
+                    fontWeight: 600,
+                    color: "var(--orange)",
+                    fontVariantNumeric: "tabular-nums",
+                    paddingTop: 4,
                   }}
                 >
-                  {service.icon}
-                </div>
+                  {s.num}
+                </span>
+
                 <div>
-                  <h3 className="font-bold text-lg mb-2 leading-snug">{service.title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: mutedColors[i] }}>
-                    {service.desc}
-                  </p>
-                </div>
-                <div className="mt-auto">
-                  <span
-                    className="text-xs font-semibold tracking-wide"
-                    style={{ color: bgColors[i] === "var(--white)" ? "var(--purple)" : "rgba(255,255,255,0.6)" }}
+                  <h3
+                    className="font-display"
+                    style={{
+                      fontSize: "1.15rem",
+                      fontWeight: 600,
+                      color: "var(--text-1)",
+                      marginBottom: 10,
+                      letterSpacing: "-0.02em",
+                    }}
                   >
-                    0{i + 1} ——
-                  </span>
+                    {s.title}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.875rem",
+                      color: "var(--text-2)",
+                      lineHeight: 1.7,
+                      marginBottom: 16,
+                      maxWidth: 520,
+                    }}
+                  >
+                    {s.desc}
+                  </p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    {s.deliverables.map((item) => (
+                      <span key={item} className="proj-tag">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
-
       </div>
+
+      <style>{`
+        @media (max-width: 860px) {
+          .services-layout { grid-template-columns: 1fr !important; gap: 40px !important; }
+          .services-layout > div:first-child { position: static !important; }
+        }
+      `}</style>
     </section>
   );
 }
